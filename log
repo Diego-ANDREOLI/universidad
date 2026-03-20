@@ -53,3 +53,15 @@ stack.h:17:18: note: expected ‘Stack *’ {aka ‘List *’} but argument is o
    17 | void *pop(Stack *stack) { return popFront(stack); }
       |           ~~~~~~~^~~~~
 fb1e45c
+Fri Mar 20 09:28:32 PM UTC 2026: 
+ exercises.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+exercises.c: In function ‘copia_pila’:
+exercises.c:100:27: error: implicit declaration of function ‘creatstack’; did you mean ‘create_stack’? [-Wimplicit-function-declaration]
+  100 |    Stack* auxiliar_pila = creatstack();
+      |                           ^~~~~~~~~~
+      |                           create_stack
+exercises.c:100:27: error: initialization of ‘Stack *’ {aka ‘List *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+7761140

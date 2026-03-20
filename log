@@ -4,3 +4,52 @@ Thu Mar 19 09:21:15 PM UTC 2026:
  tests:  3|2
 total_score: 40/70
 4e36aa5
+Fri Mar 20 09:28:11 PM UTC 2026: 
+ exercises.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+Compilation failed
+In file included from test.c:5:
+exercises.c: In function ‘copia_pila’:
+exercises.c:100:4: error: unknown type name ‘stack’; did you mean ‘Stack’?
+  100 |    stack* auxiliar_pila = creatstack();
+      |    ^~~~~
+      |    Stack
+exercises.c:100:27: error: implicit declaration of function ‘creatstack’; did you mean ‘create_stack’? [-Wimplicit-function-declaration]
+  100 |    stack* auxiliar_pila = creatstack();
+      |                           ^~~~~~~~~~
+      |                           create_stack
+exercises.c:100:27: error: initialization of ‘int *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+exercises.c:104:15: error: passing argument 1 of ‘push’ from incompatible pointer type [-Wincompatible-pointer-types]
+  104 |          push(auxiliar_pila, aux);
+      |               ^~~~~~~~~~~~~
+      |               |
+      |               int *
+In file included from exercises.c:7:
+stack.h:11:18: note: expected ‘Stack *’ {aka ‘List *’} but argument is of type ‘int *’
+   11 | void push(Stack *stack, void *data) { pushFront(stack, data); }
+      |           ~~~~~~~^~~~~
+exercises.c:107:14: error: passing argument 1 of ‘top’ from incompatible pointer type [-Wincompatible-pointer-types]
+  107 |    while(top(auxiliar_pila) != NULL)
+      |              ^~~~~~~~~~~~~
+      |              |
+      |              int *
+stack.h:14:18: note: expected ‘Stack *’ {aka ‘List *’} but argument is of type ‘int *’
+   14 | void *top(Stack *stack) { return first(stack); }
+      |           ~~~~~~~^~~~~
+exercises.c:109:26: error: passing argument 1 of ‘top’ from incompatible pointer type [-Wincompatible-pointer-types]
+  109 |          void* aux = top(auxiliar_pila);
+      |                          ^~~~~~~~~~~~~
+      |                          |
+      |                          int *
+stack.h:14:18: note: expected ‘Stack *’ {aka ‘List *’} but argument is of type ‘int *’
+   14 | void *top(Stack *stack) { return first(stack); }
+      |           ~~~~~~~^~~~~
+exercises.c:111:14: error: passing argument 1 of ‘pop’ from incompatible pointer type [-Wincompatible-pointer-types]
+  111 |          pop(auxiliar_pila);
+      |              ^~~~~~~~~~~~~
+      |              |
+      |              int *
+stack.h:17:18: note: expected ‘Stack *’ {aka ‘List *’} but argument is of type ‘int *’
+   17 | void *pop(Stack *stack) { return popFront(stack); }
+      |           ~~~~~~~^~~~~
+fb1e45c
